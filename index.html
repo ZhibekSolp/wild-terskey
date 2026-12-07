@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#203d34"><title>Дикий Терскей — журнал наблюдений</title><link rel="stylesheet" href="style.css"><script defer src="data.js"></script><script defer src="environment.js"></script><script defer src="analysis.js"></script><script defer src="heatmap.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap nav"><a class="brand" href="#film"><span class="mark" aria-hidden="true">⋀</span>Дикий Терскей</a><nav aria-label="Основная навигация"><a href="#film">Проморолик</a><a href="#atlas">Наблюдения</a><a href="#about">О данных</a></nav></div></header>
+<main>
+<section id="film" class="hero" aria-label="Проморолик">
+  <video id="film-video" autoplay muted loop playsinline preload="auto" src="assets/terskey.mp4" aria-label="Проморолик «Дикий Терскей»"></video>
+  <div class="wrap story">
+    <div class="film-tools" role="group" aria-label="Управление роликом">
+      <button id="play" type="button">Воспроизвести</button>
+      <button id="sound" type="button">Включить звук</button>
+      <button id="cinema" type="button">Кинорежим</button>
+    </div>
+  </div>
+  <button id="return" type="button" hidden>Закрыть кинорежим</button>
+</section><section id="atlas" class="wrap atlas"><div class="section-head"><div><div class="kicker">Журнал появлений животных</div><h2>Наблюдения</h2></div><span class="years">2016 — 2021</span></div>
+<div class="filters"><div><h3 id="animal-label">Выбрать животное</h3><div class="choices" role="group" aria-labelledby="animal-label"><button aria-pressed="true"><img src="assets/ibex-cover.jpg" alt=""><span class="sr">Козерог</span></button><button aria-pressed="false"><img src="assets/argali-cover.jpg" alt=""><span class="sr">Архар</span></button><button aria-pressed="false"><img src="assets/maral-cover.jpg" alt=""><span class="sr">Марал</span></button><button aria-pressed="false"><img src="assets/roe-cover.jpg" alt=""><span class="sr">Сибирская косуля</span></button></div></div>
+<label>Год<select id="year"><option value="">Все годы</option></select></label>
+<label>Месяц<select id="month"><option value="">Все месяцы</option></select></label>
+<label class="season">Сезон<select id="season"><option>Все сезоны</option><option>Зима</option><option>Весна</option><option>Лето</option><option>Осень</option></select></label>
+<label id="subfilter" hidden>Архар<select id="sub"><option>Оба подвида</option><option>Марко Поло</option><option>Тянь-шаньский</option></select></label></div>
+<div class="layout"><article class="panel"><div class="panel-title"><h3>Тепловая карта</h3><span id="cell-count"></span></div><div class="map-frame"><div id="viewport" tabindex="0" aria-label="Карта ячеек. При увеличении используйте прокрутку"><div id="terrain"><span class="lake">Иссык-Куль</span><canvas id="heatmap" width="560" height="330" role="img" aria-label="Плотность наблюдений"></canvas></div></div><div class="zoom"><button id="plus" aria-label="Приблизить карту">+</button><button id="minus" aria-label="Отдалить карту">−</button></div><output id="popup" hidden></output></div><small id="heat-legend">Плотность в выбранной выборке <span class="heat-scale">Ниже <b aria-hidden="true"></b> Выше</span></small></article>
+<article class="summary"><div class="kicker" id="selection"></div><strong id="total"></strong><p>наблюдений</p><dl><div><dt>Строк в выборке</dt><dd id="rows"></dd></div><div><dt>Точек по данным CSV</dt><dd id="points"></dd></div></dl></article></div>
+<section class="habitat panel" aria-labelledby="habitat-title">
+  <div class="habitat-head"><div><div class="kicker">Среда обитания</div><h3 id="habitat-title">Условия наблюдений</h3></div></div>
+  <div class="axes"><label>Показатель <select id="primary"></select></label><label>Сравнить с <select id="secondary"></select></label></div>
+  <h4 id="plot-title"></h4><p id="plot-context"></p>
+  <div id="distribution"></div><div class="matrix-scroll" id="matrix"></div>
+  <p id="coverage"></p>
+</section>
+<div class="charts"><article class="panel"><h3>По высотным поясам</h3><p>Число наблюдений по высоте, м</p><div id="belts"></div></article><article class="panel"><h3>По месяцам</h3><p>Число наблюдений за выбранный период</p><div id="months"></div></article></div><p id="status" aria-live="polite" class="sr"></p></section>
+<section id="about" class="about"><div class="wrap notes"><h2>О данных</h2><div><p><strong>Все данные принадлежат CAMP Ala Too.</strong></p><p>Журнал наблюдений появлений животных за 2016–2021 годы подготовлен по материалам проекта «Восстановление экологической миграционной сети для копытных в горах Терскей Ала-Тоо».</p>
+<p>Финансирование — SIGRID RAUSING TRUST.</p>
+<p>В публичной таблице 1 244 агрегированные строки по четырём группам копытных. Тепловая карта сглаживает суммы наблюдений вокруг центров ячеек. Близкие ячейки усиливают цвет друг друга. Шкала показывает плотность относительно максимума текущей выборки. Счётчик точек суммирует значения по строкам, поэтому одно место может учитываться несколько раз.</p>
+<p>Расстояния, снежное покрытие и растительность (индекс NDVI) сгруппированы по классам публичной таблицы. Уклон и экспозиция взяты из соответствующих записей ГИС-слоя проекта. Пустые значения включены в итог отдельной группой «Нет данных». Графики показывают частоту регистраций. Для оценки предпочтений животных нужны также сведения о доступности местообитаний и усилии наблюдателей.</p>
+<p>Для подложки карты использована модель рельефа Copernicus DEM. Иллюстрации животных созданы с помощью ИИ.</p></div></div></section></main></body></html>
